@@ -15,6 +15,11 @@ async function run() {
     return
   }
 
+  const hour = new Date().getHours()
+
+  if (hour === 7 || hour === 16)
+    await sleepRandomUpTo4Minutes()
+
   const jSessionId = await getJSessionId()
     .catch(err => {
       appendLog(err, true)
@@ -50,3 +55,14 @@ export async function main(schedule = false) {
     }
   }
 }
+
+function sleepRandomUpTo4Minutes() {
+  let minMs = 0;
+
+  const maxMs = 4 * 60 * 1000; // 4 minutos em milissegundos
+  const delay = Math.floor(Math.random() * (maxMs - minMs + 1)) + minMs;
+
+  appendLog(`Aguardando ${Math.round(delay / 1000)} segundos...`)
+
+  return new Promise(resolve => setTimeout(resolve, delay));
+} 

@@ -1,6 +1,6 @@
 export const vacations: {start: string, end:string}[] = [
   {
-    start:'2025-02-10',
-    end:'2025-03-01'
+    start:'2026-08-03',
+    end:'2026-08-22'
   }
 ]
